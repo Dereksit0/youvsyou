@@ -1,26 +1,154 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-yellow: #DCDC22;
+  --color-brand-black: #1F1F1D;
+  --color-brand-white: #FEFEFD;
+  --color-brand-yellow-dim: #b8b81c;
+  --color-brand-gray: #2a2a28;
+  --color-brand-gray-light: #3a3a38;
+
+  --font-display: var(--font-oswald);
+  --font-body: var(--font-barlow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #1F1F1D;
+  color: #FEFEFD;
+  font-family: var(--font-barlow), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #DCDC22;
+  color: #1F1F1D;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1F1F1D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCDC22;
+  border-radius: 3px;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(220, 220, 34, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(220, 220, 34, 0.8);
+  }
+}
+
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.font-display {
+  font-family: var(--font-oswald), var(--font-display), sans-serif;
+}
+
+.text-shadow-yellow {
+  text-shadow: 0 0 30px rgba(220, 220, 34, 0.5);
+}
+
+.text-shadow-heavy {
+  text-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+}
+
+/* Video overlay gradient */
+.video-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(31, 31, 29, 0.95) 0%,
+    rgba(31, 31, 29, 0.4) 40%,
+    rgba(31, 31, 29, 0.1) 100%
+  );
+}
+
+/* Noise texture overlay */
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* WhatsApp button */
+.whatsapp-float {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Map dark filter */
+.map-dark {
+  filter: invert(90%) hue-rotate(180deg) brightness(0.7) contrast(1.2) saturate(0.8);
+}
+
+/* Stripe accent */
+.stripe-accent {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(220, 220, 34, 0.08) 8px,
+    rgba(220, 220, 34, 0.08) 16px
+  );
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
